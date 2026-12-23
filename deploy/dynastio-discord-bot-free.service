@@ -1,0 +1,30 @@
+[Unit]
+Description=Dynast.io Discord Status Bot (Free Edition)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dynastio
+Group=dynastio
+WorkingDirectory=/opt/dynastio-discord-bot-free
+EnvironmentFile=/opt/dynastio-discord-bot-free/.env
+ExecStart=/usr/bin/node /opt/dynastio-discord-bot-free/src/index.mjs
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+KillSignal=SIGTERM
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/dynastio-discord-bot-free/data
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=dynastio-discord-bot-free
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+{
+  "name": "dynastio-discord-bot-free",
+  "version": "1.0.0",
+  "description": "Lightweight zero-dependency Discord status bot for Dynast.io servers",
+  "type": "module",
+  "main": "src/index.mjs",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test tests/bot-free.test.mjs",
+    "lint": "node scripts/lint.mjs"
+  },
+  "keywords": [
+    "dynastio",
+    "discord",
+    "bot",
+    "status",
+    "monitoring"
+  ],
+  "license": "MIT"
+}
