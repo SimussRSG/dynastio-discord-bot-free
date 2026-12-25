@@ -94,7 +94,6 @@ export class StatusBot {
         this.#scheduleNext();
       }
     }, this.config.pollIntervalSec * 1000);
-    this.timer.unref?.();
   }
 
   async start() {
