@@ -2,6 +2,7 @@ import { loadConfig, sanitizeConfigForLog } from './config.mjs';
 import { createLogger } from './logger.mjs';
 import { DiscordRestClient } from './discord-client.mjs';
 import { StatusBot } from './bot.mjs';
+import { DiscordGatewayClient } from './gateway.mjs';
 
 async function main() {
   const config = loadConfig();
@@ -21,11 +22,14 @@ async function main() {
     logger,
   });
 
+  const gateway = new DiscordGatewayClient({ config, logger });
+
   let shuttingDown = false;
   async function shutdown(signal) {
     if (shuttingDown) return;
     shuttingDown = true;
     logger.info('Received shutdown signal', { signal });
+    gateway.stop();
     await bot.stop();
     process.exit(0);
   }
@@ -33,6 +37,7 @@ async function main() {
   process.on('SIGINT', () => void shutdown('SIGINT'));
   process.on('SIGTERM', () => void shutdown('SIGTERM'));
 
+  gateway.start();
   await bot.start();
 }
 
